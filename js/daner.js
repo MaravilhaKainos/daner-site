@@ -243,7 +243,7 @@ $(function () {
       });
     };
     var linha = function (rotulo, valor) {
-      return "<div><dt>" + esc(rotulo) + "</dt><dd>" + esc(valor) + "</dd></div>";
+      return valor ? "<div><dt>" + esc(rotulo) + "</dt><dd>" + esc(valor) + "</dd></div>" : "";
     };
     var abrirFicha = function (slug) {
       var p = dados.items[slug];
@@ -278,30 +278,35 @@ $(function () {
         esc(p.nome) +
         '</h2><p class="port-loc"><i class="bi bi-geo-alt"></i> ' +
         esc(p.loc) +
-        '</p><span class="port-draft">' +
-        esc(L.draft) +
-        "</span><h3>" +
+        "</p>" +
+        (p.draft ? '<span class="port-draft">' + esc(L.draft) + "</span>" : "") +
+        "<h3>" +
         esc(L.sheet) +
         "</h3><dl>" +
         linha(L.year, p.ano) +
         linha(L.serv, p.serv) +
         linha(L.gas, p.gas) +
         linha(L.inst, p.inst) +
+        linha(L.eq, p.eq) +
         linha(L.data, p.data) +
         linha(L.time, p.time) +
-        '</dl></div></div><div class="port-story"><div><h4>' +
-        esc(L.ch) +
-        "</h4><p>" +
-        esc(p.ch) +
-        "</p></div><div><h4>" +
-        esc(L.sol) +
-        "</h4><p>" +
-        esc(p.sol) +
-        "</p></div><div><h4>" +
-        esc(L.res) +
-        "</h4><p>" +
-        esc(p.res) +
-        '</p></div></div><a href="' +
+        "</dl></div></div>" +
+        (p.ch || p.sol || p.res
+          ? '<div class="port-story"><div><h4>' +
+            esc(L.ch) +
+            "</h4><p>" +
+            esc(p.ch) +
+            "</p></div><div><h4>" +
+            esc(L.sol) +
+            "</h4><p>" +
+            esc(p.sol) +
+            "</p></div><div><h4>" +
+            esc(L.res) +
+            "</h4><p>" +
+            esc(p.res) +
+            "</p></div></div>"
+          : "") +
+        '<a href="' +
         (document.documentElement.lang === "en" ? "index.html" : "index.html") +
         '#pedido" class="btn-cta-primary port-cta-btn"><span class="btn-text">' +
         esc(L.cta) +
