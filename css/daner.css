@@ -3346,7 +3346,8 @@ main:focus {
   text-underline-offset: 3px;
 }
 
-/* --- «Sobre a Daner»: hero, quem somos, missão/visão/valores, direcção (design Auron about-us) --- */
+/* --- «Sobre a Daner»: hero, quem somos, missão/visão/valores, direcção (design Auron about-us) ---
+   Ritmo de cores: claro (quem somos) > escuro (identidade) > branco (equipa) > rodapé escuro. */
 .sobre-img {
   height: 520px;
 }
@@ -3361,15 +3362,9 @@ main:focus {
   padding: 30px;
   border-radius: 24px;
 }
-.sobre-card-escuro {
-  background: var(--heading-color-3);
-  color: #fff;
-}
-.sobre-card-escuro h3 {
-  color: #fff;
-}
-.sobre-card-escuro p {
-  color: rgba(255, 255, 255, 0.85);
+.sobre-card-claro {
+  background: #fff;
+  color: #052038;
 }
 .sobre-num {
   font-size: 40px;
@@ -3384,33 +3379,56 @@ main:focus {
   padding: 30px;
   list-style: none;
   border-radius: 24px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.07);
 }
 .sobre-valores i {
   display: block;
   margin-bottom: 10px;
-  color: var(--heading-color-2);
+  color: var(--heading-color-1);
   font-size: 26px;
   line-height: 1;
 }
 .sobre-valores h3 {
   margin: 0 0 6px;
   font-size: 19px;
-  color: var(--heading-color-3);
+  color: #fff;
 }
 .sobre-valores p {
   margin: 0;
-  color: #4b5563;
+  color: rgba(255, 255, 255, 0.8);
 }
+/* Equipa: secção branca; separadores e recortes na mesma cor do fundo (inverso do template escuro) */
 .sobre-dir {
-  border-bottom: 3px solid var(--heading-color-1);
+  background: #fff;
 }
 .sobre-team {
   max-height: 520px;
   min-height: 420px;
 }
+.sobre-dir .team-social-inner,
+.sobre-dir .team-content {
+  background: #fff;
+}
+.sobre-dir .team-social .spacer-top-left-25 {
+  box-shadow: -10px -10px 0 0 #fff;
+}
+.sobre-dir .spacer-bottom-right-40 {
+  box-shadow: 10px 10px 0 0 #fff;
+}
+.sobre-dir .team-social .icon-social {
+  background-color: var(--heading-color-3);
+  color: var(--heading-color-1);
+}
+.sobre-dir .team-social .icon-social:hover {
+  background-color: var(--heading-color-1);
+  color: var(--heading-color-3);
+}
+.sobre-dir .team-content h3 {
+  color: var(--heading-color-3) !important;
+}
 .sobre-cargo {
   font-weight: 600;
+  color: var(--heading-color-2) !important;
 }
 @media (max-width: 991.98px) {
   .sobre-valores {
