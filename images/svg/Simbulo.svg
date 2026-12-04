@@ -1,22 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="Camada_2" data-name="Camada 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 44.49 30.36">
+<svg id="Camada_2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 44.5 29.6">
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
   <defs>
     <style>
-      .cls-1 {
-        fill: url(#Gradiente_sem_nome_405);
+      .st0 {
+        fill: url(#Gradiente_sem_nome_4);
       }
     </style>
-    <radialGradient id="Gradiente_sem_nome_405" data-name="Gradiente sem nome 405" cx="38.84" cy="38.13" fx="38.84" fy="38.13" r="62.43" gradientUnits="userSpaceOnUse">
-      <stop offset=".13" stop-color="#3aa345"/>
-      <stop offset=".24" stop-color="#3fa444"/>
-      <stop offset=".37" stop-color="#4eaa43"/>
-      <stop offset=".52" stop-color="#68b342"/>
-      <stop offset=".62" stop-color="#80bc41"/>
-      <stop offset=".84" stop-color="#b2cc0b"/>
-      <stop offset=".88" stop-color="#bed000"/>
+    <radialGradient id="Gradiente_sem_nome_4" data-name="Gradiente sem nome 4" cx="34.9" cy="27.5" fx="34.9" fy="27.5" r="45.9" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#008142"/>
+      <stop offset=".4" stop-color="#329938"/>
+      <stop offset=".7" stop-color="#68b32e"/>
+      <stop offset=".9" stop-color="#9dc54d"/>
+      <stop offset="1" stop-color="#b4ce5b"/>
     </radialGradient>
   </defs>
-  <g id="Camada_1-2" data-name="Camada 1">
-    <path class="cls-1" d="M44.49,15.18c0,8.38-6.8,15.18-15.18,15.18H9.11c-5.03,0-9.11-4.08-9.11-9.11V0h29.31c4.19,0,7.99,1.7,10.73,4.45,2.75,2.75,4.45,6.54,4.45,10.73Z"/>
-  </g>
+  <path class="st0" d="M29.4,0H0v23.2c0,3.6,2.9,6.4,6.4,6.4h23.3c8.1,0,14.6-6.4,14.8-14.5C44.6,6.8,37.7,0,29.4,0ZM29.7,20.9H10.5c-.9,0-1.7-.8-1.7-1.8v-10.3h21.1c3.2,0,5.8,2.8,5.8,6s-2.6,6-5.8,6.1H29.7Z"/>
 </svg>
