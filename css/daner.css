@@ -3492,3 +3492,37 @@ main:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Página de contactos ------------------------------------------------ */
+.ct-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.ct-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+}
+.ct-card > i {
+  display: inline-block;
+  font-size: 28px;
+  color: #0f50ac;
+  margin-bottom: 12px;
+}
+.ct-card h3 {
+  font-size: 1.15rem;
+  color: #052038;
+  margin-bottom: 8px;
+}
+.ct-card p {
+  margin-bottom: 4px;
+}
+.ct-card a {
+  color: #0f50ac;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ct-card a:hover {
+  text-decoration: underline;
+}
