@@ -5,6 +5,6 @@
  * from = remetente que aparece no email
  */
 return [
-    "to" => "comercial@daner.ao", // TODO: confirmar o email que recebe os pedidos
+    "to" => "comercial@daner.ao", // confirmado pelo Kai a 6 Dez 2026
     "from" => "site@daner.ao",
 ];

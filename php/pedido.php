@@ -40,6 +40,12 @@ $corpo = "Nome: $nome\n"
 
 $cabecalhos = "From: " . $config["from"] . "\r\nContent-Type: text/plain; charset=utf-8";
 
+// Se o contacto for um e-mail válido, a equipa comercial responde directamente ao cliente.
+// filter_var rejeita quebras de linha, o que impede que alguém injecte cabeçalhos no email.
+if (filter_var($contacto, FILTER_VALIDATE_EMAIL)) {
+    $cabecalhos .= "\r\nReply-To: " . $contacto;
+}
+
 echo json_encode([
     "ok" => mail($config["to"], "Nova solicitação de avaliação técnica (site)", $corpo, $cabecalhos),
 ]);
