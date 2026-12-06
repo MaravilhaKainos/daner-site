@@ -802,8 +802,8 @@ main .section {
   position: absolute;
   top: 0;
   left: 0;
-  background: #c1ff1b;
-  color: #052038;
+  background: #0f50ac; /* invertido a 6 Dez 2026: fundo azul, texto lima */
+  color: #c1ff1b;
   font-weight: 500;
   font-size: 14px;
   padding: 8px 14px;
@@ -2455,8 +2455,8 @@ main:focus {
   top: 16px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: #c1ff1b;
-  color: #052038;
+  background: #0f50ac; /* invertido a 6 Dez 2026: fundo azul, texto lima */
+  color: #c1ff1b;
   font-size: 15px;
   font-weight: 500;
 }
