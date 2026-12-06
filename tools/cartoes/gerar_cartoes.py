@@ -114,7 +114,7 @@ def qr_inline(q, nome):
 
 def pagina(d, cfg, logo, qr_svg, foto=False):
     tel = fmt_tel(d['telefone']); digitos = re.sub(r'\D', '', d['telefone'])
-    mapa = 'https://www.google.com/maps/search/?api=1&amp;query=' + quote(cfg['morada']['rua'].replace(',', '') + ' ' + cfg['morada']['cidade'] + ' ' + cfg['morada']['pais'], safe='').replace('%20', '+')
+    mapa = 'https://www.google.com/maps/search/?api=1&amp;query=-8.923750%2C13.389333'  # coordenadas da empresa (6 Dez 2026)
     morada = f"{cfg['morada']['rua']}, {cfg['morada']['cidade']}, {cfg['morada']['pais']}"
     site_txt = cfg['site'].replace('https://', '')
     wa = f"https://wa.me/{digitos}?text=" + quote(f"Olá, {d['primeiro']}.")
