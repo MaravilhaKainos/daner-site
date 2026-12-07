@@ -554,3 +554,128 @@ $(function () {
     paintPause();
   });
 })();
+
+/* ==========================================================================
+   Certificados ISO: ao clicar num selo (9001, 14001 ou 45001), abre uma
+   janela com a imagem do certificado. Não há ficheiro PDF ligado nem botão
+   de descarga; o clique direito e o arrastar da imagem ficam desactivados.
+   Nota: nenhum site consegue impedir uma captura de ecrã.
+   ========================================================================== */
+(function () {
+  var en = (document.documentElement.lang || "").indexOf("en") === 0;
+  var script = document.querySelector('script[src$="js/daner.js"]');
+  var raiz = script ? script.getAttribute("src").replace(/js\/daner\.js.*$/, "") : "";
+  var CERTS = {
+    "9001": en ? "ISO 9001 certificate: quality management" : "Certificado ISO 9001: gestão da qualidade",
+    "14001": en ? "ISO 14001 certificate: environmental management" : "Certificado ISO 14001: gestão ambiental",
+    "45001": en
+      ? "ISO 45001 certificate: occupational health and safety"
+      : "Certificado ISO 45001: segurança e saúde no trabalho",
+  };
+  var selos = document.querySelectorAll('img[src$="9001.svg"], img[src$="14001.svg"], img[src$="45001.svg"]');
+  if (!selos.length) return;
+
+  var modal = document.createElement("div");
+  modal.className = "cert-modal";
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.hidden = true;
+  modal.innerHTML =
+    '<div class="cert-modal-box"><button type="button" class="cert-modal-close" aria-label="' +
+    (en ? "Close" : "Fechar") +
+    '"><i class="bi bi-x-lg" aria-hidden="true"></i></button>' +
+    '<img class="cert-modal-img" alt="" draggable="false" /><p class="cert-modal-cap"></p></div>';
+  document.body.appendChild(modal);
+  var img = modal.querySelector(".cert-modal-img");
+  var cap = modal.querySelector(".cert-modal-cap");
+  var fechar = modal.querySelector(".cert-modal-close");
+  var origem = null;
+
+  function abrir(n, el) {
+    origem = el;
+    img.src = raiz + "images/certificados/iso-" + n + ".webp";
+    img.alt = CERTS[n];
+    cap.textContent = CERTS[n];
+    modal.setAttribute("aria-label", CERTS[n]);
+    modal.hidden = false;
+    document.body.classList.add("cert-modal-open");
+    fechar.focus();
+  }
+  function sair() {
+    modal.hidden = true;
+    img.removeAttribute("src");
+    document.body.classList.remove("cert-modal-open");
+    if (origem) origem.focus();
+  }
+
+  selos.forEach(function (s) {
+    var n = (s.getAttribute("src").match(/(9001|14001|45001)\.svg$/) || [])[1];
+    if (!n) return;
+    s.classList.add("cert-open");
+    s.setAttribute("role", "button");
+    s.setAttribute("tabindex", "0");
+    s.setAttribute("title", en ? "View certificate" : "Ver certificado");
+    s.setAttribute("aria-label", (en ? "View " : "Ver ") + CERTS[n].charAt(0).toLowerCase() + CERTS[n].slice(1));
+    s.addEventListener("click", function (e) {
+      e.preventDefault();
+      abrir(n, s);
+    });
+    s.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        abrir(n, s);
+      }
+    });
+  });
+
+  fechar.addEventListener("click", sair);
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) sair();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!modal.hidden && e.key === "Escape") sair();
+    if (!modal.hidden && e.key === "Tab") {
+      e.preventDefault();
+      fechar.focus();
+    }
+  });
+  modal.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+  });
+  img.addEventListener("dragstart", function (e) {
+    e.preventDefault();
+  });
+})();
+
+/* ==========================================================================
+   Botão flutuante do WhatsApp (telemóvel): esconde-se enquanto estiver por
+   cima de um título, para nunca tapar um título.
+   ========================================================================== */
+(function () {
+  var wa = document.getElementById("wa-float");
+  if (!wa) return;
+  var alvos = document.querySelectorAll("main h1, main h2, main h3");
+  var pendente = false;
+  function verificar() {
+    pendente = false;
+    if (getComputedStyle(wa).display === "none") return;
+    var b = wa.getBoundingClientRect();
+    var folga = 8;
+    var tapa = false;
+    for (var i = 0; i < alvos.length && !tapa; i++) {
+      var r = alvos[i].getBoundingClientRect();
+      if (r.width === 0 || r.bottom < b.top - folga || r.top > b.bottom + folga) continue;
+      if (r.right > b.left - folga && r.left < b.right + folga) tapa = true;
+    }
+    wa.classList.toggle("wa-float--overlap", tapa);
+  }
+  function pedir() {
+    if (!pendente) {
+      pendente = true;
+      requestAnimationFrame(verificar);
+    }
+  }
+  window.addEventListener("scroll", pedir, { passive: true });
+  window.addEventListener("resize", pedir);
+  pedir();
+})();

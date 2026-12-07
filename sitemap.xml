@@ -108,4 +108,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://daner.ao/en/about-daner.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://daner.ao/sobre-a-daner.html"/>
   </url>
+  <url>
+    <loc>https://daner.ao/contactos.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-AO" href="https://daner.ao/contactos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://daner.ao/en/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daner.ao/contactos.html"/>
+  </url>
+  <url>
+    <loc>https://daner.ao/en/contacts.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-AO" href="https://daner.ao/contactos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://daner.ao/en/contacts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daner.ao/contactos.html"/>
+  </url>
 </urlset>
