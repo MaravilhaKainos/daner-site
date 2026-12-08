@@ -679,3 +679,35 @@ $(function () {
   window.addEventListener("resize", pedir);
   pedir();
 })();
+
+// --- Slider: o vídeo do slide só toca quando o slide está visível ------------
+(function () {
+  var el = document.getElementById("carouselKenBurns");
+  if (!el) return;
+  var semMov = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var actualiza = function () {
+    el.querySelectorAll(".hero-video").forEach(function (v) {
+      var activo = v.closest(".carousel-item").classList.contains("active");
+      if (activo && !semMov && !el.classList.contains("hero-paused")) {
+        if (v.preload === "none") v.preload = "auto";
+        try { v.currentTime = 0; } catch (e) {}
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        v.pause();
+      }
+    });
+  };
+  el.addEventListener("slid.bs.carousel", actualiza);
+  // Botão de pausa: pára e retoma também o vídeo
+  var btn = document.querySelector(".hero-pause");
+  if (btn) btn.addEventListener("click", function () {
+    setTimeout(function () {
+      var v = el.querySelector(".carousel-item.active .hero-video");
+      if (!v) return;
+      if (el.classList.contains("hero-paused")) v.pause();
+      else if (!semMov) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    }, 0);
+  });
+  actualiza();
+})();

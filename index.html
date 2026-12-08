@@ -55,7 +55,7 @@
     <link rel="alternate" hreflang="pt-AO" href="https://daner.ao/" />
     <link rel="alternate" hreflang="en" href="https://daner.ao/en/" />
     <link rel="alternate" hreflang="x-default" href="https://daner.ao/" />
-    <link rel="preload" as="image" href="images/slide-1.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="images/slide-1-tecnica.jpg" fetchpriority="high" />
     <!-- Estilos: bibliotecas, template e depois a identidade Daner (a ordem importa) -->
     <link rel="stylesheet" href="css/vendor/bootstrap.min.css" />
     <link rel="stylesheet" href="css/vendor/aos.css" />
@@ -278,7 +278,7 @@
                 aria-label="1 de 3"
               >
                 <img
-                  src="images/slide-1.jpg"
+                  src="images/slide-1-tecnica.jpg"
                   fetchpriority="high"
                   class="d-block w-100"
                   width="1920"
@@ -315,20 +315,60 @@
                   </div>
                 </div>
               </div>
-              <!-- Slide 2 (texto à esquerda): qualidade e segurança -->
+              <!-- Slide 2 (texto à direita, camião à esquerda): promessa e pedido de proposta -->
               <div
-                class="carousel-item"
+                class="carousel-item shade-right"
                 role="group"
                 aria-roledescription="diapositivo"
                 aria-label="2 de 3"
               >
                 <img
-                  src="images/slide-2.jpg"
+                  src="images/slide-camiao.jpg"
                   class="d-block w-100"
                   width="1920"
                   height="1280"
                   alt=""
                 />
+                <div class="b-container hero-cap cap-right">
+                  <div class="hero-cap-in">
+                    <div class="eyebrow text-heading-color-1 mb-3">Garantimos</div>
+                    <h2 class="hero-title mb-3 text-secondary-color">
+                      Soluções de gás
+                      <span class="text-heading-color-1">seguras e fiáveis.</span>
+                    </h2>
+                    <p class="text-secondary-color mb-4">
+                      Veja o que já fizemos em instalações industriais, comerciais e residenciais.
+                    </p>
+                    <div class="d-flex flex-wrap align-items-center gap-4">
+                      <a href="#portefolio" class="btn-cta-primary align-self-start"
+                        ><span class="btn-text">Veja o nosso portefólio</span
+                        ><i class="bi bi-arrow-right-circle-fill btn-icon-primary"></i
+                      ></a>
+                      <!-- Vídeo desactivado neste slide. Para repor, copiar o bloco .play-wrap do slide 3 e usar data-fancybox="video-2". -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 3 (vídeo de drone, 11 s, texto à esquerda): qualidade e segurança. Imagem anterior: images/slide-2.jpg. Versão sem filtro azul: videos/slide-3-drone.mp4 e images/slide-3-drone.jpg -->
+              <div
+                class="carousel-item has-video shade-left"
+                data-bs-interval="10500"
+                role="group"
+                aria-roledescription="diapositivo"
+                aria-label="3 de 3"
+              >
+                <video
+                  class="d-block w-100 hero-video"
+                  muted
+                  playsinline
+                  preload="none"
+                  poster="images/slide-3-drone-azul.jpg"
+                  width="1920"
+                  height="1080"
+                  aria-hidden="true"
+                >
+                  <source src="videos/slide-3-drone-azul.mp4" type="video/mp4" />
+                </video>
                 <div class="b-container hero-cap cap-left">
                   <div class="hero-cap-in">
                     <div class="eyebrow text-heading-color-1 mb-3">Padrões de qualidade</div>
@@ -353,40 +393,6 @@
                             ><span class="radar-animate text-heading-color-1"></span></i></a
                         ><span class="play-label text-secondary-color">Veja o vídeo</span>
                       </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Slide 3 (texto à direita, pessoa à esquerda): promessa e pedido de proposta -->
-              <div
-                class="carousel-item"
-                role="group"
-                aria-roledescription="diapositivo"
-                aria-label="3 de 3"
-              >
-                <img
-                  src="images/slide-3.jpg"
-                  class="d-block w-100"
-                  width="1920"
-                  height="1280"
-                  alt=""
-                />
-                <div class="b-container hero-cap cap-right">
-                  <div class="hero-cap-in">
-                    <div class="eyebrow text-heading-color-1 mb-3">Garantimos</div>
-                    <h2 class="hero-title mb-3 text-secondary-color">
-                      Soluções de gás
-                      <span class="text-heading-color-1">seguras e fiáveis.</span>
-                    </h2>
-                    <p class="text-secondary-color mb-4">
-                      Veja o que já fizemos em instalações industriais, comerciais e residenciais.
-                    </p>
-                    <div class="d-flex flex-wrap align-items-center gap-4">
-                      <a href="#portefolio" class="btn-cta-primary align-self-start"
-                        ><span class="btn-text">Veja o nosso portefólio</span
-                        ><i class="bi bi-arrow-right-circle-fill btn-icon-primary"></i
-                      ></a>
-                      <!-- Vídeo desactivado neste slide. Para repor, copiar o bloco .play-wrap do slide 2 e usar data-fancybox="video-2". -->
                     </div>
                   </div>
                 </div>
