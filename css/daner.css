@@ -3684,3 +3684,35 @@ body.cert-modal-open {
     height: clamp(272px, 36vw, 400px);
   }
 }
+
+/* --- Serviços (home): cartão em destaque = fornecimento de gás a granel ------
+   Em vez do fundo lima, uma foto do camião-cisterna com película azul-marinho e um
+   contorno lima fino. Para mudar a foto, trocar o url() abaixo. */
+.why-box.why-destaque {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #052038 url("../images/servicos/granel-camiao.webp") 70% center / cover no-repeat;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+.why-box.why-destaque::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid #c1ff1b;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.why-box.why-destaque::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(5, 32, 56, 0.55) 0%, rgba(5, 32, 56, 0.86) 45%, rgba(5, 32, 56, 0.95) 100%);
+}
+.why-box.why-destaque .why-link {
+  color: #c1ff1b;
+}
+.why-box.why-destaque .why-link:hover {
+  color: #fff;
+}

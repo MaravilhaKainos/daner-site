@@ -711,3 +711,16 @@ $(function () {
   });
   actualiza();
 })();
+
+// --- Links para o formulário com o serviço já escolhido (ex.: slider da home, data-servico="granel")
+document.querySelectorAll("a[data-servico]").forEach(function (a) {
+  a.addEventListener("click", function () {
+    var form = document.getElementById("pedido");
+    if (!form || !form.servico) return;
+    var opcao = form.servico.querySelector('option[data-key="' + a.dataset.servico.replace(/\W/g, "") + '"]');
+    if (opcao) {
+      opcao.selected = true;
+      form.servico.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  });
+});
