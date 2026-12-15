@@ -3716,3 +3716,17 @@ body.cert-modal-open {
 .why-box.why-destaque .why-link:hover {
   color: #fff;
 }
+
+/* --- Slider em telemóvel: imagem/vídeo 30% mais baixos (antes 272px; 36vw; 400px) --- */
+@media (max-width: 767.98px) {
+  .kb-carousel > .carousel-inner > .carousel-item > img,
+  .kb-carousel .carousel-item > .hero-video {
+    height: clamp(190px, 25.2vw, 280px);
+  }
+  #carouselKenBurns .carousel-indicators {
+    top: calc(clamp(190px, 25.2vw, 280px) - 40px);
+  }
+  .hero-pause {
+    top: calc(clamp(190px, 25.2vw, 280px) - 48px);
+  }
+}
